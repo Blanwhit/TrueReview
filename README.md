@@ -42,8 +42,8 @@ Finished reviews are saved in `data/`. Delete a file there to review that game a
 
 | Variable | Default | |
 |---|---|---|
-| `REVIEW_MODEL` / `CHAT_MODEL` | `sonnet` | `haiku` uses less of your plan, `opus` more |
-| `REVIEW_EFFORT` / `CHAT_EFFORT` | `low` / `medium` | `low` to `max` |
+| `REVIEW_MODEL` / `CHAT_MODEL` | `opus` | `haiku` uses the least of your plan, `opus` the most |
+| `REVIEW_EFFORT` / `CHAT_EFFORT` | `high` | `low` to `max`, for Claude only |
 | `CLAUDE_BIN` | found automatically | path to the Claude executable |
 | `GEMINI_MODEL` | `gemini-3.5-flash-lite` | another Gemini model |
 | `PORT` | `5174` | |
