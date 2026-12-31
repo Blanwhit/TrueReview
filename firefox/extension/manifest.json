@@ -1,0 +1,17 @@
+{
+  "manifest_version": 2,
+  "name": "TrueReview",
+  "version": "1.2.0",
+  "description": "Adds a button to finished games on Chess.com and Lichess that opens the game in Chess Review on this computer.",
+  "icons": { "48": "icon.svg", "96": "icon.svg" },
+  "permissions": ["nativeMessaging", "http://localhost/*"],
+  "background": { "scripts": ["background.js"] },
+  "content_scripts": [{ "matches": ["https://www.chess.com/*", "https://lichess.org/*"], "js": ["button.js"], "css": ["button.css"] }],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "truereview@chess-review.local",
+      "strict_min_version": "142.0",
+      "data_collection_permissions": { "required": ["none"] }
+    }
+  }
+}

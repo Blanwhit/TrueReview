@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrueReview</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2386977f'/><text x='50' y='76' font-size='76' text-anchor='middle'>♞</text></svg>">
+<link rel="stylesheet" href="/vendor/chessground.css">
+<link rel="stylesheet" href="/vendor/pieces.css">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main id="home">
+  <form id="find">
+    <select id="site" aria-label="Site"><option value="chess.com">Chess.com</option><option value="lichess">Lichess</option></select>
+    <div id="who">
+      <input id="user" name="user" placeholder="Username" aria-label="Username" autocomplete="off" autocapitalize="off" spellcheck="false" required role="combobox" aria-expanded="false" aria-controls="suggestions" aria-autocomplete="list">
+      <ul id="suggestions" role="listbox" aria-label="Players" hidden></ul>
+    </div>
+    <button>Search</button>
+    <button type="button" id="import">Import game</button>
+  </form>
+  <dialog id="importer" aria-label="Import game">
+    <form id="paste">
+      <textarea id="source" placeholder="Paste a game link or PGN" aria-label="Game link or PGN" spellcheck="false" required></textarea>
+      <p id="paste-error" class="error" role="alert" hidden></p>
+      <div><button type="button" id="cancel">Cancel</button><button id="open">Open</button></div>
+    </form>
+  </dialog>
+  <p id="home-error" class="error" role="alert" hidden></p>
+  <div id="home-wait" class="dots" role="img" aria-label="Loading" hidden><i></i><i></i><i></i></div>
+  <div id="games"></div>
+</main>
+
+<main id="review" hidden>
+  <section id="left">
+    <button id="back" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 3.200 2.800 11.300l1.300 1.500L5.500 11.600V20.500h5v-6h3v6h5v-8.900l1.400 1.200 1.300-1.500z"/></svg></button>
+    <div class="player" id="top"></div>
+    <div id="board-row">
+      <div id="bar" aria-hidden="true"><div id="bar-fill"></div><span id="bar-num"></span></div>
+      <div id="board-box"><div id="board"></div></div>
+    </div>
+    <div class="player" id="bottom"></div>
+    <div id="graph-row">
+      <svg id="graph" viewBox="0 0 100 40" preserveAspectRatio="none" role="img" aria-label="Evaluation graph"></svg>
+      <div id="dots"></div>
+      <div id="progress"></div>
+    </div>
+    <nav>
+      <button id="first" aria-label="First move">⏮</button>
+      <button id="prev" aria-label="Previous move">◀</button>
+      <button id="next" aria-label="Next move">▶</button>
+      <button id="last" aria-label="Last move">⏭</button>
+      <button id="flip" aria-label="Flip board" title="Flip board">⇅</button>
+      <button id="sound" aria-label="Sound" title="Sound"></button>
+    </nav>
+  </section>
+  <section id="middle">
+    <div id="lines" aria-label="Best lines"></div>
+    <article id="note" aria-live="polite"></article>
+    <div id="chat"></div>
+    <form id="ask">
+      <input id="question" placeholder="Ask about this position" aria-label="Ask about this position" autocomplete="off">
+      <button aria-label="Send">↑</button>
+    </form>
+  </section>
+  <section id="right">
+    <div id="stats">
+      <div id="numbers"></div>
+      <div id="scale" role="radiogroup" aria-label="Playing strength scale" hidden>
+        <label><input type="radio" name="scale" value="chess.com">Chess.com</label>
+        <label><input type="radio" name="scale" value="lichess">Lichess</label>
+      </div>
+      <p id="summary" aria-live="polite"></p>
+      <div id="clock" hidden>
+        <div id="times"></div>
+        <svg id="spent" preserveAspectRatio="none" role="img" aria-label="Time per move"></svg>
+      </div>
+    </div>
+    <ol id="moves"></ol>
+  </section>
+</main>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

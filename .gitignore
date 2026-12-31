@@ -1,0 +1,5 @@
+node_modules/
+data/
+gemini-key.txt
+firefox/starter/chess_review.*
+firefox/starter/chrome.json
